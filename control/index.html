@@ -1,0 +1,822 @@
+<!doctype html>
+<html>
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1.0">
+<!DOCTYPEDOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Webpage Title</title>
+    <style>
+        body {
+            /* Path to your image file (local path or a full URL) */
+            background-image: url('images.jpg'); 
+            
+            /* Prevents the image from repeating like a tile grid */
+            background-repeat: no-repeat; 
+            
+            /* Scales the image to cover the entire screen proportionally */
+            background-size: cover; 
+            
+            /* Centers the photo horizontally and vertically */
+            background-position: center; 
+            
+            /* Keeps the background fixed in place while scrolling */
+            background-attachment: fixed; 
+        }
+    </style>
+</head>
+<body>
+    <!-- Your website content goes here -->
+</body>
+</html>
+
+ <title>jquery</title>
+ <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .fire-text {
+            font-family: 'Impact', sans-serif;
+            font-size: 80px;
+            text-transform: uppercase;
+            font-weight: bold;
+            
+            /* 1. Create a multi-color gradient background */
+            background: linear-gradient(0deg, #ff0000 0%, #ff7700 50%, #ffdd00 100%);
+            background-size: 100% 200%;
+            
+            /* 2. Clip the background so it only shows inside the text */
+            -webkit-background-clip: text;
+            background-clip: text;
+            
+            /* 3. Make the actual text color transparent so the background shows through */
+            -webkit-text-fill-color: transparent;
+            
+            /* 4. Add the movement animation */
+            animation: burn 2s ease-in-out infinite alternate;
+            
+            /* Optional: Add a dark text shadow to simulate ambient flame glow */
+            filter: drop-shadow(0 2px 10px rgba(255, 68, 0, 0.5));
+        }
+
+        /* Define the movement of the fire gradient */
+        @keyframes burn {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 100%; }
+        }
+        
+        body {
+            background-color: #111; /* Dark background makes the fire pop */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="fire-text">99 OVR CENTER</h1>
+
+</body>
+</html>
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2K Attribute Upgrade System</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: 'Arial Black', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .upgrade-container {
+      width: 100%;
+      max-width: 450px;
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+      border: 3px solid #ff4500;
+      box-shadow: 0 10px 30px rgba(255, 69, 0, 0.2);
+    }
+
+    .points-header {
+      font-size: 22px;
+      margin-bottom: 25px;
+      color: #ff4500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px dashed #333;
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    #points-pool {
+      color: #fff;
+      background: #ff4500;
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+
+    .attribute-box {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #aaa;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .k2-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #333;
+      border-radius: 5px;
+      outline: none;
+      transition: background 0.2s;
+    }
+
+    .k2-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 22px;
+      background: #ff4500;
+      border: 2px solid #fff;
+      cursor: pointer;
+      border-radius: 2px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    .k2-slider::-moz-range-thumb {
+      width: 14px;
+      height: 22px;
+      background: #ff4500;
+      border: 2px solid #fff;
+      cursor: pointer;
+      border-radius: 2px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    .attr-val {
+      font-size: 20px;
+      width: 35px;
+      text-align: right;
+      color: #00ffcc;
+      text-shadow: 0 0 5px rgba(0, 255, 204, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+<div class="upgrade-container">
+  <div class="points-header">
+    <span>Upgrade Points</span>
+    <span id="points-pool">15</span>
+  </div>
+
+  <div class="attribute-box">
+    <label for="three-pointer">Three-Point Shot</label>
+    <div class="slider-wrapper">
+      <input type="range" id="three-pointer" min="70" max="99" value="70" class="k2-slider">
+      <span class="attr-val" id="three-pointer-val">70</span>
+    </div>
+  </div>
+
+  <div class="attribute-box">
+    <label for="driving-dunk">Driving Dunk</label>
+    <div class="slider-wrapper">
+      <input type="range" id="driving-dunk" min="50" max="90" value="50" class="k2-slider">
+      <span class="attr-val" id="driving-dunk-val">50</span>
+    </div>
+  </div>
+
+  <div class="attribute-box">
+    <label for="perimeter-defense">Perimeter Defense</label>
+    <div class="slider-wrapper">
+      <input type="range" id="perimeter-defense" min="60" max="85" value="60" class="k2-slider">
+      <span class="attr-val" id="perimeter-defense-val">60</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  let pointsPool = 15;
+  const poolDisplay = document.getElementById('points-pool');
+  const sliders = document.querySelectorAll('.k2-slider');
+  const previousValues = {};
+
+  sliders.forEach(slider => {
+    previousValues[slider.id] = parseInt(slider.value);
+  });
+
+  sliders.forEach(slider => {
+    slider.addEventListener('input', (e) => {
+      const sliderId = e.target.id;
+      const valueDisplay = document.getElementById(`${sliderId}-val`);
+      const currentValue = parseInt(e.target.value);
+      const previousValue = previousValues[sliderId];
+      
+      const diff = currentValue - previousValue;
+
+      if (diff > pointsPool) {
+        e.target.value = previousValue + pointsPool;
+        pointsPool = 0;
+      } else {
+        pointsPool -= diff;
+      }
+
+      previousValues[sliderId] = parseInt(e.target.value);
+      valueDisplay.textContent = e.target.value;
+      poolDisplay.textContent = pointsPool;
+    });
+  });
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2K Attribute Upgrade System</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: 'Arial Black', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .upgrade-container {
+      width: 100%;
+      max-width: 450px;
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+      border: 3px solid #ff4500;
+      box-shadow: 0 10px 30px rgba(255, 69, 0, 0.2);
+    }
+
+    .points-header {
+      font-size: 22px;
+      margin-bottom: 25px;
+      color: #ff4500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px dashed #333;
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    #points-pool {
+      color: #fff;
+      background: #ff4500;
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+
+    .attribute-box {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #aaa;
+    }
+
+    .slider-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .k2-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #333;
+      border-radius: 5px;
+      outline: none;
+      transition: background 0.2s;
+    }
+
+    .k2-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 22px;
+      background: #ff4500;
+      border: 2px solid #fff;
+      cursor: pointer;
+      border-radius: 2px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    .k2-slider::-moz-range-thumb {
+      width: 14px;
+      height: 22px;
+      background: #ff4500;
+      border: 2px solid #fff;
+      cursor: pointer;
+      border-radius: 2px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    .attr-val {
+      font-size: 20px;
+      width: 35px;
+      text-align: right;
+      color: #00ffcc;
+      text-shadow: 0 0 5px rgba(0, 255, 204, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+<div class="upgrade-container">
+  <div class="points-header">
+    <span>Upgrade Points</span>
+    <span id="points-pool">99</span>
+  </div>
+
+  <div class="attribute-box">
+    <label for="three-pointer">Three-Point Shot</label>
+    <div class="slider-wrapper">
+      <input type="range" id="three-pointer" min="60" max="99" value="60" class="k2-slider">
+      <span class="attr-val" id="three-pointer-val">60</span>
+    </div>
+  </div>
+
+  <div class="attribute-box">
+    <label for="driving-dunk">Driving Dunk</label>
+    <div class="slider-wrapper">
+      <input type="range" id="driving-dunk" min="60" max="99" value="60" class="k2-slider">
+      <span class="attr-val" id="driving-dunk-val">60</span>
+    </div>
+  </div>
+
+  <div class="attribute-box">
+    <label for="perimeter-defense">Perimeter Defense</label>
+    <div class="slider-wrapper">
+      <input type="range" id="perimeter-defense" min="60" max="99" value="60" class="k2-slider">
+      <span class="attr-val" id="perimeter-defense-val">60</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  let pointsPool = 99;
+  const poolDisplay = document.getElementById('points-pool');
+  const sliders = document.querySelectorAll('.k2-slider');
+  const previousValues = {};
+
+  sliders.forEach(slider => {
+    previousValues[slider.id] = parseInt(slider.value);
+  });
+
+  sliders.forEach(slider => {
+    slider.addEventListener('input', (e) => {
+      const sliderId = e.target.id;
+      const valueDisplay = document.getElementById(`${sliderId}-val`);
+      const currentValue = parseInt(e.target.value);
+      const previousValue = previousValues[sliderId];
+      
+      const diff = currentValue - previousValue;
+
+      if (diff > pointsPool) {
+        e.target.value = previousValue + pointsPool;
+        pointsPool = 0;
+      } else {
+        pointsPool -= diff;
+      }
+
+      previousValues[sliderId] = parseInt(e.target.value);
+      valueDisplay.textContent = e.target.value;
+      poolDisplay.textContent = pointsPool;
+    });
+  });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2K Maxed Upgrade & Badge System</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      font-family: 'Arial Black', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .game-container {
+      display: flex;
+      gap: 30px;
+      width: 100%;
+      max-width: 950px;
+    }
+
+    .upgrade-container, .badge-container {
+      flex: 1;
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+      border: 3px solid #ff4500;
+      box-shadow: 0 10px 30px rgba(255, 69, 0, 0.2);
+    }
+
+    .section-header {
+      font-size: 22px;
+      margin-bottom: 25px;
+      color: #ff4500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px dashed #333;
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .attribute-box {
+      margin-bottom: 30px;
+      background: #252525;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #333;
+    }
+
+    .attr-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    label {
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+      color: #aaa;
+    }
+
+    .attr-val {
+      font-size: 18px;
+      color: #00ffcc;
+      text-shadow: 0 0 5px rgba(0, 255, 204, 0.4);
+    }
+
+    /* Button Group Options */
+    .tier-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tier-btn {
+      flex: 1;
+      background: #121212;
+      border: 2px solid #444;
+      color: #888;
+      padding: 8px 5px;
+      font-family: 'Arial', sans-serif;
+      font-weight: bold;
+      font-size: 11px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .tier-btn:hover {
+      background: #2a2a2a;
+    }
+
+    /* Selected Active Button Colors */
+    .tier-btn.active[data-tier="none"] { border-color: #ff4500; color: #ff4500; background: rgba(255, 69, 0, 0.1); }
+    .tier-btn.active[data-tier="bronze"] { border-color: #cd7f32; color: #cd7f32; background: rgba(205, 127, 50, 0.1); }
+    .tier-btn.active[data-tier="silver"] { border-color: #c0c0c0; color: #c0c0c0; background: rgba(192, 192, 192, 0.1); }
+    .tier-btn.active[data-tier="gold"] { border-color: #ffd700; color: #ffd700; background: rgba(255, 215, 0, 0.1); }
+    .tier-btn.active[data-tier="hof"] { border-color: #e0b0ff; color: #e0b0ff; background: rgba(224, 176, 255, 0.1); text-shadow: 0 0 3px #e0b0ff; }
+
+    /* Badge Grid Styling */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .badge-card {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      border: 2px solid #444;
+      transition: all 0.3s ease;
+      opacity: 0.3;
+    }
+
+    .badge-name {
+      font-size: 16px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .badge-tier {
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #888;
+      font-weight: bold;
+    }
+
+    /* Active Badge Visual Tiers */
+    .badge-card.active { opacity: 1; }
+    .badge-card.bronze { border-color: #cd7f32; box-shadow: inset 0 0 10px rgba(205, 127, 50, 0.3); }
+    .badge-card.silver { border-color: #c0c0c0; box-shadow: inset 0 0 10px rgba(192, 192, 192, 0.3); }
+    .badge-card.gold { border-color: #ffd700; box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.3); }
+    .badge-card.hof { border-color: #e0b0ff; box-shadow: inset 0 0 15px rgba(224, 176, 255, 0.6); }
+
+    .badge-card.bronze .badge-tier { color: #cd7f32; }
+    .badge-card.silver .badge-tier { color: #c0c0c0; }
+    .badge-card.gold .badge-tier { color: #ffd700; }
+    .badge-card.hof .badge-tier { color: #e0b0ff; text-shadow: 0 0 5px #e0b0ff; }
+  </style>
+</head>
+<body>
+
+<div class="game-container">
+  <!-- Left Side: Attributes (Unrestricted Upgrades) -->
+  <div class="upgrade-container">
+    <div class="section-header">
+      <span>Attribute Panel</span>
+    </div>
+
+    <!-- Attribute 1 -->
+    <div class="attribute-box" data-attr="three-pointer">
+      <div class="attr-info">
+        <label>Three-Point Shot</label>
+        <span class="attr-val" id="three-pointer-val">60</span>
+      </div>
+      <div class="tier-buttons">
+        <button class="tier-btn active" data-tier="none">Reset</button>
+        <button class="tier-btn" data-tier="bronze">Bronze</button>
+        <button class="tier-btn" data-tier="silver">Silver</button>
+        <button class="tier-btn" data-tier="gold">Gold</button>
+        <button class="tier-btn" data-tier="hof">HOF</button>
+      </div>
+    </div>
+
+    <!-- Attribute 2 -->
+    <div class="attribute-box" data-attr="driving-dunk">
+      <div class="attr-info">
+        <label>Driving Dunk</label>
+        <span class="attr-val" id="driving-dunk-val">60</span>
+      </div>
+      <div class="tier-buttons">
+        <button class="tier-btn active" data-tier="none">Reset</button>
+        <button class="tier-btn" data-tier="bronze">Bronze</button>
+        <button class="tier-btn" data-tier="silver">Silver</button>
+        <button class="tier-btn" data-tier="gold">Gold</button>
+        <button class="tier-btn" data-tier="hof">HOF</button>
+      </div>
+    </div>
+
+    <!-- Attribute 3 -->
+    <div class="attribute-box" data-attr="perimeter-defense">
+      <div class="attr-info">
+        <label>Perimeter Defense</label>
+        <span class="attr-val" id="perimeter-defense-val">60</span>
+      </div>
+      <div class="tier-buttons">
+        <button class="tier-btn active" data-tier="none">Reset</button>
+        <button class="tier-btn" data-tier="bronze">Bronze</button>
+        <button class="tier-btn" data-tier="silver">Silver</button>
+        <button class="tier-btn" data-tier="gold">Gold</button>
+        <button class="tier-btn" data-tier="hof">HOF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Badges -->
+  <div class="badge-container">
+    <div class="section-header">
+      <span>Badges Status</span>
+    </div>
+    <div class="badge-grid">
+      <div class="badge-card" id="badge-limitless">
+        <div class="badge-name">Limitless Range</div>
+        <div class="badge-tier">Locked</div>
+      </div>
+      <div class="badge-card" id="badge-posterizer">
+        <div class="badge-name">Posterizer</div>
+        <div class="badge-tier">Locked</div>
+      </div>
+      <div class="badge-card" id="badge-clamps">
+        <div class="badge-name">Clamps</div>
+        <div class="badge-tier">Locked</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Hardcoded target values for each Tier level
+  const tierValues = { none: 60, bronze: 75, silver: 85, gold: 92, hof: 99 };
+  
+  // Mapping attributes to badge DOM elements
+  const badgeMap = {
+    'three-pointer': 'badge-limitless',
+    'driving-dunk': 'badge-posterizer',
+    'perimeter-defense': 'badge-clamps'
+  };
+
+  function updateBadgeUI(attrId, tier) {
+    const badgeId = badgeMap[attrId];
+    const badgeCard = document.getElementById(badgeId);
+    const tierDisplay = badgeCard.querySelector('.badge-tier');
+
+    // Clean out previous tier layout classes
+    badgeCard.className = 'badge-card';
+
+    if (tier === 'none') {
+      tierDisplay.textContent = 'Locked';
+    } else {
+      badgeCard.classList.add('active', tier);
+      tierDisplay.textContent = tier === 'hof' ? 'Hall of Fame' : tier;
+    }
+  }
+
+  // Setup uninhibited click listeners across the attribute builder panels
+  document.querySelectorAll('.attribute-box').forEach(box => {
+    const attrId = box.getAttribute('data-attr');
+    const valDisplay = document.getElementById(`${attrId}-val`);
+    const buttons = box.querySelectorAll('.tier-btn');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTier = btn.getAttribute('data-tier');
+        const targetValue = tierValues[targetTier];
+
+        // Directly assign values without any restriction pools or blockers
+        valDisplay.textContent = targetValue;
+
+        // Toggle visual active button styles within the group
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Instantly force badge unlock
+        updateBadgeUI(attrId, targetTier);
+      });
+    });
+  });
+</script>
+
+<div style="https://www.espn.com/nba/insider/story/_/id/31413026/the-last-communication-michael-jordan-kobe-bryant')
+  
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #1a1a1a; /* Dark 2K menu style background */
+            font-family: 'Arial Black', sans-serif;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Container for the badge block */
+        .badge-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 110px;
+            text-align: center;
+        }
+
+        /* Base 2K Badge Shape */
+        .k2-badge {
+            width: 70px;
+            height: 85px;
+            position: relative;
+            background-color: #333;
+            /* Creates the sharp, angled 2K geometric badge layout */
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            margin-bottom: 8px;
+        }
+
+        /* Inside slot where the PNG icon sits */
+        .k2-badge img {
+            width: 75%;
+            height: 75%;
+            object-fit: contain;
+            z-index: 2;
+        }
+
+        /* --- 2K TIER GRADIENTS --- */
+        /* Bronze Tier */
+        .bronze { background: linear-gradient(135deg, #a05a2c, #cd7f32); }
+        
+        /* Silver Tier */
+        .silver { background: linear-gradient(135deg, #bdc3c7, #95a5a6); }
+        
+        /* Gold Tier */
+        .gold { background: linear-gradient(135deg, #f1c40f, #d4af37); }
+        
+        /* Hall of Fame (HOF) Tier */
+        .hof { background: linear-gradient(135deg, #8e44ad, #2c3e50); border: 1px solid #9b59b6;}
+        
+        /* Legend Tier (Modern 2K Look) */
+        .legend { background: linear-gradient(135deg, #00f2fe, #4facfe); }
+
+        /* Badge Label Text */
+        .badge-title {
+            color: #ffffff;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Example 1: Hall of Fame Posterizer -->
+    <div class="badge-card">
+        <div class="k2-badge hof">
+            <!-- Replace with your image link -->
+            <img src="posterizer-hofpng.png" alt="Posterizer Icon">
+        </div>
+        <div class="badge-title">Posterizer</div>
+    </div>
+
+    <!-- Example 2: Legend Limitless Range -->
+    <div class="badge-card">
+        <div class="k2-badge legend">
+            <!-- Replace with your image link -->
+            <img src="17-limitless-range.png" alt="Limitless Range Icon">
+        </div>
+        <div class="badge-title">Limitless Range</div>
+    </div>
+
+</body>
+</html>
