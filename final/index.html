@@ -14,15 +14,29 @@
       display: block;
       cursor: crosshair;
     }
+    #score {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      z-index: 10;
+      pointer-events: none;
+      font-size: 42px;
+      font-weight: bold;
+      color: #38bdf8;
+      text-shadow: 0 2px 12px rgba(124, 58, 237, 0.9), 2px 2px 0 #000;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
   </style>
 </head>
 <body>
 
+  <div id="score">0</div>
   <canvas id="canvas"></canvas>
 
   <script>
     const canvas = document.getElementById('canvas');
     const ctx = canvas.getContext('2d');
+    const scoreDisplay = document.getElementById('score');
 
     let width, height, cx, cy;
     let score = 0;
@@ -37,6 +51,16 @@
       { name: 'Hexagon Wormhole', shapes: 'hexagons' }
     ];
     let currentModeIndex = 0;
+
+    // Color palettes cycled on each orb click
+    const palettes = [
+      { tunnel: ['#7c3aed', '#2563eb'], orbs: ['#d8b4fe', '#38bdf8'], flash: '168, 85, 247', score: '#38bdf8' },
+      { tunnel: ['#ec4899', '#f97316'], orbs: ['#fbcfe8', '#fdba74'], flash: '236, 72, 153', score: '#fdba74' },
+      { tunnel: ['#10b981', '#06b6d4'], orbs: ['#6ee7b7', '#67e8f9'], flash: '16, 185, 129', score: '#6ee7b7' },
+      { tunnel: ['#eab308', '#ef4444'], orbs: ['#fef08a', '#fca5a5'], flash: '234, 179, 8', score: '#fef08a' },
+      { tunnel: ['#8b5cf6', '#14b8a6'], orbs: ['#c4b5fd', '#5eead4'], flash: '20, 184, 166', score: '#5eead4' }
+    ];
+    let currentPaletteIndex = 0;
 
     // Lean & tilt physics variables
     let targetLeanX = 0, targetLeanY = 0;
@@ -68,13 +92,26 @@
     for (let i = 0; i < numLayers; i++) {
       layers.push({
         z: i / numLayers,
-        color: i % 2 === 0 ? '#7c3aed' : '#2563eb'
+        color: palettes[0].tunnel[i % 2]
       });
+    }
+
+    function applyPalette() {
+      const palette = palettes[currentPaletteIndex];
+      layers.forEach((layer, i) => {
+        layer.color = palette.tunnel[i % 2];
+      });
+      items.forEach((item, i) => {
+        item.color = palette.orbs[i % 2];
+      });
+      scoreDisplay.style.color = palette.score;
+      scoreDisplay.style.textShadow = `0 2px 12px rgba(${palette.flash}, 0.9), 2px 2px 0 #000`;
     }
 
     // Clickable portal orbs
     const items = [];
     function spawnItem() {
+      const palette = palettes[currentPaletteIndex];
       const angle = Math.random() * Math.PI * 2;
       const spread = 110 + Math.random() * 170;
       items.push({
@@ -82,7 +119,7 @@
         offsetX: Math.cos(angle) * spread,
         offsetY: Math.sin(angle) * spread,
         baseRadius: 20,
-        color: Math.random() > 0.5 ? '#d8b4fe' : '#38bdf8',
+        color: Math.random() > 0.5 ? palette.orbs[0] : palette.orbs[1],
         screenX: 0,
         screenY: 0,
         screenRadius: 0
@@ -90,14 +127,15 @@
     }
     setInterval(spawnItem, 1000);
 
-    // Switch to a different illusion + trigger dramatic lean shift
+    // Switch to a different illusion + colors + lean shift
     function shiftIllusion() {
       score++;
+      scoreDisplay.textContent = score;
 
-      // Cycle to next illusion mode
       currentModeIndex = (currentModeIndex + 1) % modes.length;
+      currentPaletteIndex = (currentPaletteIndex + 1) % palettes.length;
+      applyPalette();
 
-      // Trigger a sharp lean & flash transition
       leanDirection *= -1;
       targetTilt = leanDirection * (0.35 + Math.random() * 0.25);
       targetLeanX = leanDirection * (120 + Math.random() * 80);
@@ -178,7 +216,6 @@
         ctx.globalAlpha = Math.min(1, layer.z * 1.4);
 
         if (mode === 'rings') {
-          // Twisting Vortex: offset spirals
           const twistX = layerX + Math.cos(time + layer.z * 6) * 35 * scale;
           const twistY = layerY + Math.sin(time + layer.z * 6) * 35 * scale;
           ctx.beginPath();
@@ -186,7 +223,6 @@
           ctx.stroke();
 
         } else if (mode === 'spiral') {
-          // Hypnotic Spiral arms
           ctx.beginPath();
           for (let arm = 0; arm < 4; arm++) {
             const startAngle = time * 1.5 + (arm * Math.PI) / 2 + layer.z * 5;
@@ -195,11 +231,9 @@
           ctx.stroke();
 
         } else if (mode === 'squares') {
-          // Rotating Cyber Warp Grid
           drawPolygon(layerX, layerY, radius, 4, time * 0.6 + layer.z * 2.5);
 
         } else if (mode === 'hexagons') {
-          // Hexagon Wormhole
           drawPolygon(layerX, layerY, radius, 6, -time * 0.8 + layer.z * 3);
         }
       }
@@ -219,18 +253,15 @@
         const scale = Math.pow(item.z, 2.5);
         const depthFactor = 1 - scale;
 
-        // Position in rotated space
         const rawX = cx + currentLeanX * depthFactor * 1.8 + item.offsetX * scale * 2.4;
         const rawY = cy + currentLeanY * depthFactor * 1.8 + item.offsetY * scale * 2.4;
 
-        // Calculate actual screen coordinates after camera tilt for accurate clicking
         const dx = rawX - cx;
         const dy = rawY - cy;
         item.screenX = cx + dx * Math.cos(currentTilt) - dy * Math.sin(currentTilt);
         item.screenY = cy + dx * Math.sin(currentTilt) + dy * Math.cos(currentTilt);
         item.screenRadius = Math.max(3, item.baseRadius * scale * 2.2);
 
-        // Draw portal orb
         ctx.save();
         ctx.beginPath();
         ctx.arc(rawX, rawY, item.screenRadius, 0, Math.PI * 2);
@@ -239,7 +270,6 @@
         ctx.shadowBlur = 24 * scale;
         ctx.fill();
 
-        // Inner ring inside the orb
         ctx.beginPath();
         ctx.arc(rawX, rawY, item.screenRadius * 0.55, 0, Math.PI * 2);
         ctx.strokeStyle = '#ffffff';
@@ -252,7 +282,8 @@
 
       // Dimension-shift flash overlay
       if (flashAlpha > 0.01) {
-        ctx.fillStyle = `rgba(168, 85, 247, ${flashAlpha})`;
+        const flashRgb = palettes[currentPaletteIndex].flash;
+        ctx.fillStyle = `rgba(${flashRgb}, ${flashAlpha})`;
         ctx.fillRect(0, 0, width, height);
         flashAlpha *= 0.88;
       }
@@ -264,20 +295,3 @@
   </script>
 </body>
 </html>
-
-
-<style>
-  body {
-    margin: 0;
-    height: 100vh;
-    background: linear-gradient(-45deg, #1e1b4b, #7c3aed, #2563eb, #4f46e5);
-    background-size: 400% 400%;
-    animation: gradientShift 8s ease infinite;
-  }
-
-  @keyframes gradientShift {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-</style>
