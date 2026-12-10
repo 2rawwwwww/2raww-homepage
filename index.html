@@ -1,54 +1,64 @@
-
 <!doctype html>
 <html>
 <head>
-    <title>Jonathan's Website></title>
-    <link rel="stylesheet" href="homepage.css">
-    <style>
-        body {
-            /* 1. Specify the path to your image */
-            background-image: url('magic.jpg');
+  <title>Jonathan's Website</title>
+  <link rel="stylesheet" href="homepage.css">
+  <style>
+    body {
+      background-image: url('magic.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
 
-            /* 2. Prevent the image from repeating/tiling */
-            background-repeat: no-repeat;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
 
-            /* 3. Scale the image to perfectly cover the entire screen */
-            background-size: cover;
+    h1 {
+      font-size: 4rem;
+      margin: 0 0 24px;
+      color: #005eff;
+      text-shadow: 3px 3px 6px #140826;
+    }
 
-            /* 4. Keep the image centered on the page */
-            background-position: center;
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
 
-            /* 5. Keep the background fixed in place while scrolling */
-            background-attachment: fixed;
-        }
-    </style>
-    </head>
-    <body>
-       </h1>Jonathan's Home</h1>
-        <ul>
-            <li>
-            <a href="passion/index.html">passion</a>
-            </li>
-            <li>
-        <a href="journals/index.html">journals</a>
-            </li>
-        <li>
-             <a href="flexbox 3/index.html">Structure
-                 website</a>
-             </li>
-             <li>
-             <a href="responsive practice/index.html">ScreenSaver
-                 </a>
-             </li>
-            </ul>
-            <li>
-             <a href="control/index.html">Control
-                 </a>
-             </li>
-            </ul>
-             <a href="final/index.html">Final 
-                 </a>
-             </li>
-            </ul>
-     </body>
-     </html>
+    li {
+      margin: 14px 0;
+    }
+
+    a,
+    a:visited {
+      font-size: 2rem;
+      color: #fbfdfc;
+      text-shadow: 2px 2px 4px #000000;
+    }
+
+    a:hover {
+      color: #4db5ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Jonathan's Home</h1>
+  <ul>
+    <li><a href="passion/index.html">Passion</a></li>
+    <li><a href="journals/index.html">Journals</a></li>
+    <li><a href="flexbox 3/index.html">Structure website</a></li>
+    <li><a href="responsive practice/index.html">ScreenSaver</a></li>
+    <li><a href="control/index.html">Control</a></li>
+    <li><a href="final/index.html">Final</a></li>
+  </ul>
+</body>
+</html>
+
